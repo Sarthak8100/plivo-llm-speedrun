@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LLM Assignment Summary</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #2980b9;
+            margin-top: 30px;
+        }
+        .card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .badge {
+            display: inline-block;
+            background-color: #2ecc71;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #f2f2f2;
+            color: #333;
+        }
+        ul {
+            padding-left: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>LLM Assignment Summary</h1>
+    
+    <div class="card">
+        <h2>Final Model Configuration</h2>
+        <p>The final submission uses a heavily modernized GPT architecture optimized for both parameter efficiency and CPU training speed.</p>
+        
+        <table>
+            <tr>
+                <th>Hyperparameter</th>
+                <th>Value</th>
+            </tr>
+            <tr>
+                <td>Max Context (<code>block_size</code>)</td>
+                <td>128</td>
+            </tr>
+            <tr>
+                <td>Embedding Dimension (<code>n_embd</code>)</td>
+                <td>208</td>
+            </tr>
+            <tr>
+                <td>Layers (<code>n_layer</code>)</td>
+                <td>4</td>
+            </tr>
+            <tr>
+                <td>Attention Heads (<code>n_head</code>)</td>
+                <td>4</td>
+            </tr>
+            <tr>
+                <td>Vocabulary Size</td>
+                <td>~384 (BPE)</td>
+            </tr>
+            <tr>
+                <td><strong>Total Parameters</strong></td>
+                <td><strong>~1.89 Million <span class="badge">Valid</span></strong></td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2>Key Architectural Upgrades</h2>
+        <ul>
+            <li><strong>Custom BPE Tokenizer:</strong> Built from scratch to compress Devanagari characters from 3 bytes to 1 token, drastically increasing the effective context window.</li>
+            <li><strong>Multi-Query Attention (MQA):</strong> Implemented shared Key and Value projections across all Query heads to reduce memory bandwidth and speed up CPU training.</li>
+            <li><strong>Rotary Positional Embeddings (RoPE):</strong> Replaced absolute learned embeddings for better generalization and to free up parameter budget.</li>
+            <li><strong>RMSNorm:</strong> Replaced LayerNorm for computational efficiency.</li>
+            <li><strong>Weight Tying:</strong> Shared weights between the token embeddings and the final output layer to save parameters.</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>Training Loop Enhancements</h2>
+        <ul>
+            <li>Switched to <strong>AdamW</strong> for proper weight decay regularization.</li>
+            <li>Implemented a <strong>Cosine Annealing Learning Rate Scheduler</strong> with linear warmup to stabilize deep training.</li>
+            <li>Added <strong>Gradient Clipping</strong> to prevent exploding gradients.</li>
+        </ul>
+    </div>
+
+</body>
+</html>
